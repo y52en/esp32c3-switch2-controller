@@ -1,0 +1,23 @@
+name: Firmware CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    name: Firmware profiles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: 0.9.18
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run --frozen python scripts/check_public_tree.py
+      - run: uv run --frozen python scripts/firmware.py build --profile headless
+      - run: uv run --frozen python scripts/firmware.py build --profile lcd-2424s012c

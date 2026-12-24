@@ -1,0 +1,27 @@
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Python and uv
+.venv/
+__pycache__/
+*.py[cod]
+
+# Firmware and PlatformIO
+.cache/
+.pio/
+sdkconfig.*
+!sdkconfig.defaults
+!sdkconfig.*.defaults
+dependencies.lock
+*.bin
+*.elf
+*.map
+
+# Editors and logs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
